@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orden de pedido y pago · Confecciones Casusol</title>
+  <meta name="description" content="Revisa tu carrito, completa tus datos y confirma tu pedido pagando mediante Yape o Plin en Confecciones Casusol.">
+  <link rel="icon" type="image/png" href="assets/web/isotipo-sol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-inner" data-page="pedido">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand-link" href="index.html" aria-label="Confecciones Casusol, ir al inicio">
+        <img src="assets/web/logo-wordmark-navy.png" alt="casusol" class="brand-logo" width="552" height="126">
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="uniformes.html">Uniformes</a>
+        <a href="promocion.html">Promoción</a>
+        <a href="ternos.html">Ternos</a>
+        <a href="ubicanos.html">Ubícanos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="bagTrigger" aria-label="Abrir carrito" aria-controls="cartDialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 4h2.5l2.2 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7.5H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/>
+            <circle cx="17" cy="19.5" r="1.4" fill="currentColor"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="bag-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-controls="mobileNavDialog" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-intro">
+      <div class="shell page-intro-inner">
+        <div class="page-intro-copy">
+          <h1>Orden de pedido</h1>
+          <p>Revisa tu carrito, completa tus datos de entrega y realiza tu pago mediante Yape o Plin para confirmar tu orden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Carrito y pasarela de pago Yape o Plin">
+      <div class="shell">
+        <div class="quote-grid">
+          <div class="checkout-left">
+            <div class="pedido-bag-block">
+              <div class="pedido-bag-head">
+                <h2>Prendas en tu carrito</h2>
+                <strong id="pedidoBagCount" aria-live="polite">0 prendas</strong>
+              </div>
+              <div class="pedido-bag-list" id="pedidoBagList"></div>
+            </div>
+
+            <form class="checkout-form" id="checkoutForm" novalidate>
+              <section class="checkout-section-block" aria-labelledby="datos-title">
+                <h2 id="datos-title">Datos del cliente y entrega</h2>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="qName">Nombre y apellido</label>
+                    <input id="qName" name="name" type="text" autocomplete="name" placeholder="Ej. Camila Torres" required>
+                  </div>
+                  <div class="field-group">
+                    <label for="qPhone">Teléfono o WhatsApp</label>
+                    <input id="qPhone" name="phone" type="tel" autocomplete="tel" placeholder="Ej. 987 654 321" required>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="qDni">DNI (opcional, para boleta)</label>
+                    <input id="qDni" name="dni" type="text" inputmode="numeric" maxlength="12" placeholder="Ej. 72345678">
+                  </div>
+                  <div class="field-group">
+                    <label for="qDate">Fecha estimada de entrega o evento</label>
+                    <input id="qDate" name="date" type="date">
+                  </div>
+                </div>
+
+                <fieldset class="choice-fieldset">
+                  <legend>Modalidad de entrega</legend>
+                  <div class="choice-pair">
+                    <label class="choice-pill">
+                      <input type="radio" name="deliveryMode" value="tienda" checked>
+                      <span>Recojo en tienda (SJM)</span>
+                    </label>
+                    <label class="choice-pill">
+                      <input type="radio" name="deliveryMode" value="envio">
+                      <span>Envío en Lima</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field-group" id="deliveryAddressGroup" hidden>
+                  <label for="qAddress">Dirección y distrito de entrega</label>
+                  <input id="qAddress" name="address" type="text" placeholder="Ej. Av. Los Héroes 450, San Juan de Miraflores">
+                </div>
+
+                <div class="field-group">
+                  <label for="qNotes">Indicaciones adicionales (opcional)</label>
+                  <textarea id="qNotes" name="notes" rows="2" placeholder="Colegio, aula, bordados o referencias para el pedido."></textarea>
+                </div>
+              </section>
+
+              <section class="checkout-section-block" id="pasarelaPago" aria-labelledby="pago-title">
+                <h2 id="pago-title">Pasarela de pago · Yape o Plin</h2>
+
+                <div class="pay-tabs" role="tablist" aria-label="Elige tu billetera digital">
+                  <button type="button" class="pay-tab is-yape-tab" role="tab" id="payTabYape" aria-selected="true" data-pay-method="yape">Yape</button>
+                  <button type="button" class="pay-tab is-plin-tab" role="tab" id="payTabPlin" aria-selected="false" data-pay-method="plin">Plin</button>
+                </div>
+
+                <fieldset class="choice-fieldset">
+                  <legend>¿Cuánto deseas abonar ahora?</legend>
+                  <div class="choice-pair">
+                    <label class="choice-pill">
+                      <input type="radio" name="payPlan" value="total" checked>
+                      <span>Pago total (100 %)</span>
+                    </label>
+                    <label class="choice-pill">
+                      <input type="radio" name="payPlan" value="adelanto">
+                      <span>Adelanto (50 %)</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="pay-card is-yape" id="payGatewayCard">
+                  <div class="pay-qr-col">
+                    <div class="pay-qr-frame" id="payQrSlot"></div>
+                    <span class="pay-qr-caption" id="payQrCaption">Escanea desde Yape</span>
+                  </div>
+
+                  <div class="pay-details-col">
+                    <div class="pay-amount-block">
+                      <span class="pay-amount-label" id="payAmountLabel">Monto a transferir por Yape</span>
+                      <strong class="pay-amount-value" id="payAmountNow">S/ 0.00</strong>
+                      <p class="pay-balance-note" id="payBalanceNote" hidden></p>
+                    </div>
+
+                    <div class="pay-account-row">
+                      <span class="pay-meta-label">Titular</span>
+                      <strong id="payTitular">Dina Ortega · Confecciones Casusol</strong>
+                    </div>
+
+                    <div class="pay-number-row">
+                      <div>
+                        <span class="pay-meta-label" id="payNumberLabel">Número Yape</span>
+                        <strong class="pay-phone" id="payNumber">977 837 393</strong>
+                      </div>
+                      <button type="button" class="copy-num-btn" id="copyPayNumber">Copiar número</button>
+                    </div>
+                    <p class="copy-status" id="copyPayStatus" role="status" aria-live="polite"></p>
+
+                    <ol class="pay-steps">
+                      <li id="payStep1">Abre Yape y escanea el código QR o ingresa el número.</li>
+                      <li>Realiza el abono por el monto exacto indicado arriba.</li>
+                      <li>Registra el código de operación y adjunta tu captura si deseas.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="pay-confirm-fields">
+                  <div class="field-group">
+                    <label for="qOpCode">Código de operación / N.º de constancia</label>
+                    <input id="qOpCode" name="opCode" type="text" inputmode="numeric" maxlength="20" placeholder="Ej. 4829103" required>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="qVoucher">Comprobante de pago (captura opcional)</label>
+                    <input id="qVoucher" name="voucher" type="file" accept="image/*" class="file-input">
+                    <div class="voucher-preview" id="voucherPreviewBox" hidden>
+                      <img id="voucherPreviewImg" src="" alt="Vista previa del comprobante de pago">
+                      <div class="voucher-preview-meta">
+                        <span id="voucherFileName">comprobante.png</span>
+                        <button type="button" class="cart-remove" id="removeVoucherBtn">Quitar captura</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+
+              <button type="submit" class="btn-primary checkout-submit">Confirmar pago y generar orden</button>
+            </form>
+          </div>
+
+          <aside class="order-sheet order-sheet-sticky" aria-label="Resumen de orden de pedido">
+            <div class="order-sheet-head">
+              <img src="assets/web/logo-wordmark-navy.png" alt="casusol" class="order-logo" width="552" height="126">
+              <span class="order-tagline">Creciendo contigo</span>
+            </div>
+            <h3 class="order-title">Orden de pedido</h3>
+
+            <dl class="order-summary">
+              <div class="order-line">
+                <dt>Cliente</dt>
+                <dd id="previewName">Por completar</dd>
+              </div>
+              <div class="order-line">
+                <dt>Teléfono</dt>
+                <dd id="previewPhone">Por completar</dd>
+              </div>
+              <div class="order-line">
+                <dt>Entrega</dt>
+                <dd id="previewDelivery">Recojo en tienda (SJM)</dd>
+              </div>
+              <div class="order-line">
+                <dt>Fecha objetivo</dt>
+                <dd id="previewDate">A coordinar en tienda</dd>
+              </div>
+              <div class="order-line">
+                <dt>Método de pago</dt>
+                <dd id="previewPayMethod">Yape</dd>
+              </div>
+              <div class="order-line">
+                <dt>Modalidad</dt>
+                <dd id="previewPayPlan">Pago total (100 %)</dd>
+              </div>
+            </dl>
+
+            <div class="order-items-block">
+              <h4 class="order-items-heading">Prendas seleccionadas</h4>
+              <ul class="order-items-list" id="orderItemsList"></ul>
+            </div>
+
+            <dl class="order-totals">
+              <div class="order-total-line">
+                <dt>Total prendas (<span id="previewTotalQty">0 prendas</span>)</dt>
+                <dd id="previewSubtotal">S/ 0.00</dd>
+              </div>
+              <div class="order-total-line is-pay-now">
+                <dt>A pagar ahora</dt>
+                <dd id="previewPayNow">S/ 0.00</dd>
+              </div>
+              <div class="order-total-line" id="previewBalanceRow" hidden>
+                <dt>Saldo al recoger</dt>
+                <dd id="previewBalance">S/ 0.00</dd>
+              </div>
+            </dl>
+
+            <div class="order-notes-block">
+              <span class="order-notes-label">Indicaciones</span>
+              <p id="previewNotes">Sin indicaciones adicionales</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="assets/web/logo-full-ivory.png" alt="casusol, Creciendo contigo" class="footer-logo" width="552" height="177" loading="lazy">
+        <p class="footer-copy">Confecciones Casusol. Uniformes escolares, casacas y poleras de promoción y alquiler de ternos en San Juan de Miraflores.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces de pie de página">
+        <a href="uniformes.html">Uniformes</a>
+        <a href="promocion.html">Promoción</a>
+        <a href="ternos.html">Ternos</a>
+        <a href="ubicanos.html">Ubícanos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Order Confirmation Receipt Dialog -->
+  <dialog id="orderConfirmDialog" class="confirm-dialog" closedby="any" aria-labelledby="confirmTitle">
+    <div class="confirm-panel">
+      <div class="confirm-head">
+        <div class="confirm-title-wrap">
+          <span class="confirm-check" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <h3 id="confirmTitle">Orden registrada</h3>
+            <p class="confirm-code-line">Código <strong id="confirmOrderCode">CS-2026-0000</strong></p>
+          </div>
+        </div>
+        <button type="button" class="icon-close" id="confirmClose" aria-label="Cerrar constancia">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="confirm-lead">Tu pago ha sido registrado para validación. Envía la constancia por WhatsApp para acelerar la confirmación de tu pedido.</p>
+
+      <dl class="confirm-summary" id="confirmSummary"></dl>
+
+      <div class="confirm-voucher" id="confirmVoucherWrap" hidden>
+        <img id="confirmVoucherImg" src="" alt="Comprobante adjuntado">
+      </div>
+
+      <p class="confirm-voucher-hint" id="confirmVoucherHint" hidden></p>
+
+      <div class="confirm-actions">
+        <a id="confirmWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary confirm-wa-btn">Enviar por WhatsApp</a>
+        <button type="button" class="copy-num-btn" id="confirmShareBtn" hidden>Compartir imagen y texto</button>
+        <button type="button" class="copy-num-btn" id="confirmCopyImageBtn" hidden>Copiar imagen</button>
+        <button type="button" class="copy-num-btn" id="confirmCopyBtn">Copiar texto</button>
+      </div>
+      <p class="copy-status" id="confirmCopyStatus" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script src="catalog-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

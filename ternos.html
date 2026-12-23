@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alquiler de ternos · Confecciones Casusol</title>
+  <meta name="description" content="Alquiler de ternos clásicos, slim fit y smoking para graduaciones y ceremonias con prueba y ajuste en San Juan de Miraflores.">
+  <link rel="icon" type="image/png" href="assets/web/isotipo-sol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-inner" data-page="ternos">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand-link" href="index.html" aria-label="Confecciones Casusol, ir al inicio">
+        <img src="assets/web/logo-wordmark-navy.png" alt="casusol" class="brand-logo" width="552" height="126">
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="uniformes.html">Uniformes</a>
+        <a href="promocion.html">Promoción</a>
+        <a href="ternos.html" aria-current="page">Ternos</a>
+        <a href="ubicanos.html">Ubícanos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="bagTrigger" aria-label="Abrir carrito" aria-controls="cartDialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 4h2.5l2.2 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7.5H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/>
+            <circle cx="17" cy="19.5" r="1.4" fill="currentColor"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="bag-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-controls="mobileNavDialog" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-intro">
+      <div class="shell page-intro-inner">
+        <div class="page-intro-copy">
+          <h1>Alquiler de ternos</h1>
+          <p>Modelos referenciales para graduaciones, matrimonios y ceremonias. La prueba de talla, el ajuste y la entrega en funda protectora se coordinan directamente en tienda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-storefront" aria-labelledby="catalogo-ternos-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="catalogo-ternos-title">Catálogo referencial de alquiler</h2>
+          <p class="store-count" id="ternosCount" aria-live="polite"></p>
+        </div>
+        <div class="products-grid" id="ternosGrid"></div>
+      </div>
+    </section>
+
+    <section class="ternos-details-band" aria-labelledby="servicio-ternos-title">
+      <div class="shell">
+        <h2 id="servicio-ternos-title" class="section-head">Cómo funciona tu alquiler</h2>
+        <div class="ternos-details-grid">
+          <div class="ternos-detail-item">
+            <h3>Qué incluye el alquiler</h3>
+            <p>Opción de alquiler completo con saco, pantalón, camisa blanca y corbata o michi, o únicamente saco y pantalón.</p>
+          </div>
+          <div class="ternos-detail-item">
+            <h3>Ajuste en local</h3>
+            <p>Realizamos prueba previa y ajuste de basta o mangas sin costo adicional para que el terno quede a tu medida.</p>
+          </div>
+          <div class="ternos-detail-item">
+            <h3>Reserva recomendada</h3>
+            <p>Separa tu talla con anticipación, especialmente en temporada de graduaciones y eventos de fin de año.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="assets/web/logo-full-ivory.png" alt="casusol, Creciendo contigo" class="footer-logo" width="552" height="177" loading="lazy">
+        <p class="footer-copy">Confecciones Casusol. Uniformes escolares, casacas y poleras de promoción y alquiler de ternos en San Juan de Miraflores.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces de pie de página">
+        <a href="uniformes.html">Uniformes</a>
+        <a href="promocion.html">Promoción</a>
+        <a href="ternos.html">Ternos</a>
+        <a href="ubicanos.html">Ubícanos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="catalog-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uniformes escolares · Confecciones Casusol</title>
+  <meta name="description" content="Catálogo de uniformes escolares de 9 colegios de San Juan de Miraflores: modelos de diario y educación física con selector de tallas.">
+  <link rel="icon" type="image/png" href="assets/web/isotipo-sol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-inner" data-page="uniformes">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand-link" href="index.html" aria-label="Confecciones Casusol, ir al inicio">
+        <img src="assets/web/logo-wordmark-navy.png" alt="casusol" class="brand-logo" width="552" height="126">
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="uniformes.html" aria-current="page">Uniformes</a>
+        <a href="promocion.html">Promoción</a>
+        <a href="ternos.html">Ternos</a>
+        <a href="ubicanos.html">Ubícanos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="bagTrigger" aria-label="Abrir carrito" aria-controls="cartDialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 4h2.5l2.2 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7.5H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/>
+            <circle cx="17" cy="19.5" r="1.4" fill="currentColor"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="bag-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-controls="mobileNavDialog" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-intro">
+      <div class="shell page-intro-inner">
+        <div class="page-intro-copy">
+          <h1>Uniformes escolares</h1>
+          <p>Selecciona uno de los 9 colegios con los que trabajamos para revisar sus modelos de diario y educación física, elegir tu talla y agregarlo a tu carrito.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="colegios-title">
+      <div class="shell">
+        <div class="subgroup-head">
+          <h2 id="colegios-title">Colegios que confeccionamos</h2>
+          <p>Haz clic en tu colegio para filtrar la tienda virtual.</p>
+        </div>
+        <div class="schools-grid" id="schoolsDirectory"></div>
+      </div>
+    </section>
+
+    <section class="section section-storefront" id="tienda-uniformes" aria-labelledby="tienda-uniformes-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="tienda-uniformes-title">Tienda virtual de uniformes</h2>
+          <p class="section-intro">Revisa el frente y la espalda de cada conjunto, escoge si deseas el conjunto completo o una sola prenda y selecciona la talla exacta.</p>
+        </div>
+
+        <div class="store-toolbar">
+          <div class="uniform-filters">
+            <div class="filter-field">
+              <label for="filterSchool">Colegio</label>
+              <select id="filterSchool">
+                <option value="all">Todos los colegios (9)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterUse">Uso</label>
+              <select id="filterUse">
+                <option value="all">Diario y educación física</option>
+                <option value="Diario">Diario</option>
+                <option value="Educación física">Educación física</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterVariant">Variante</label>
+              <select id="filterVariant">
+                <option value="all">Todas las variantes</option>
+                <option value="Mujeres">Mujeres</option>
+                <option value="Varones">Varones</option>
+                <option value="Unisex">Unisex</option>
+              </select>
+            </div>
+          </div>
+          <p class="store-count" id="uniformsCount" aria-live="polite"></p>
+        </div>
+
+        <div class="products-grid" id="uniformsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="assets/web/logo-full-ivory.png" alt="casusol, Creciendo contigo" class="footer-logo" width="552" height="177" loading="lazy">
+        <p class="footer-copy">Confecciones Casusol. Uniformes escolares, casacas y poleras de promoción y alquiler de ternos en San Juan de Miraflores.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces de pie de página">
+        <a href="uniformes.html">Uniformes</a>
+        <a href="promocion.html">Promoción</a>
+        <a href="ternos.html">Ternos</a>
+        <a href="ubicanos.html">Ubícanos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="catalog-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
