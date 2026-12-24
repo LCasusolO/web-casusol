@@ -406,17 +406,8 @@ textarea {
 
 .hero-brand-logo {
   display: block;
-  width: min(440px, 84vw);
+  width: min(460px, 84vw);
   height: auto;
-}
-
-.hero-slogan {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.7rem);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--navy);
-  line-height: 1.2;
 }
 
 .hero-gold-bar {
@@ -2258,9 +2249,9 @@ h3, h4 {
 
 .footer-logo {
   display: block;
-  height: 52px;
+  height: 54px;
   width: auto;
-  max-width: 170px;
+  max-width: 190px;
   object-fit: contain;
 }
 
@@ -2363,7 +2354,7 @@ h3, h4 {
   }
 
   .hero-brand-logo {
-    width: min(300px, 78vw);
+    width: min(310px, 80vw);
   }
 
   .hero {
