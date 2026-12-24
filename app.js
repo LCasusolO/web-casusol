@@ -33,11 +33,11 @@
   /* 3. Mount shared dialogs once on every page */
   function mountSharedDialogs() {
     const navItems = [
-      { id: 'home', href: 'index.html', label: 'Inicio' },
-      { id: 'uniformes', href: 'uniformes.html', label: 'Uniformes' },
-      { id: 'promocion', href: 'promocion.html', label: 'Promoción' },
-      { id: 'ternos', href: 'ternos.html', label: 'Ternos' },
-      { id: 'ubicanos', href: 'ubicanos.html', label: 'Ubícanos' }
+      { id: 'home', href: '/', label: 'Inicio' },
+      { id: 'uniformes', href: '/uniformes', label: 'Uniformes' },
+      { id: 'promocion', href: '/promocion', label: 'Promoción' },
+      { id: 'ternos', href: '/ternos', label: 'Ternos' },
+      { id: 'ubicanos', href: '/ubicanos', label: 'Ubícanos' }
     ];
 
     const navLinksHtml = navItems
@@ -234,9 +234,9 @@
         <div class="order-empty">
           <p>Tu carrito está vacío. Selecciona una prenda en nuestro catálogo para agregarla con su talla.</p>
           <div class="empty-bag-links">
-            <a href="uniformes.html">Uniformes escolares</a>
-            <a href="promocion.html">Casacas y poleras</a>
-            <a href="ternos.html">Alquiler de ternos</a>
+            <a href="/uniformes">Uniformes escolares</a>
+            <a href="/promocion">Casacas y poleras</a>
+            <a href="/ternos">Alquiler de ternos</a>
           </div>
         </div>`;
     }
@@ -377,7 +377,7 @@
         cartDialog.close();
         document.getElementById('pasarelaPago')?.scrollIntoView({ behavior: 'smooth' });
       } else {
-        window.location.href = 'pedido.html';
+        window.location.href = '/pedido';
       }
     });
   }
@@ -729,6 +729,23 @@
     });
 
     renderPromo();
+
+    document.querySelectorAll('[data-scroll-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.scrollTarget);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    if (window.location.hash === '#simulador') {
+      const simEl = document.getElementById('simulador');
+      if (simEl) {
+        window.setTimeout(() => {
+          simEl.scrollIntoView({ behavior: 'smooth' });
+          window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`);
+        }, 120);
+      }
+    }
   }
 
   /* 9. Page: ternos.html */
