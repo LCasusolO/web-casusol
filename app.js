@@ -5,6 +5,14 @@
   const page = document.body.dataset.page || 'home';
   const CART_KEY = 'casusol_bolsa_v1';
 
+  function resolveAsset(src) {
+    if (!src) return '';
+    if (src.startsWith('/') || src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')) {
+      return src;
+    }
+    return `/${src}`;
+  }
+
   /* 1. Header scroll state (home hero transitions to solid ivory) */
   const header = document.getElementById('siteHeader');
   if (header && !header.classList.contains('site-header--solid')) {
@@ -52,7 +60,7 @@
       <dialog id="mobileNavDialog" class="drawer-dialog" closedby="any" aria-label="Menú de navegación">
         <div class="drawer-panel">
           <div class="drawer-top">
-            <img src="assets/web/logo-wordmark-navy.png" alt="casusol" class="brand-logo" width="552" height="126">
+            <img src="/assets/web/logo-wordmark-navy.png?v=2" alt="casusol" class="brand-logo" width="2200" height="466">
             <button type="button" class="icon-close" data-close-mobile aria-label="Cerrar menú">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -67,7 +75,7 @@
         <div class="pd-shell">
           <div class="pd-media-col">
             <div class="pd-image-stage">
-              <img id="pdImage" src="assets/web/logo-wordmark-navy.png" alt="">
+              <img id="pdImage" src="/assets/web/logo-wordmark-navy.png?v=2" alt="">
             </div>
             <div class="pd-views" id="pdViews" role="tablist" aria-label="Vistas de la prenda"></div>
           </div>
@@ -247,7 +255,7 @@
         return `
       <div class="cart-item">
         <div class="cart-item-thumb">
-          <img src="${item.thumb}" alt="${item.name}">
+          <img src="${resolveAsset(item.thumb)}" alt="${item.name}">
         </div>
         <div class="cart-item-details">
           <strong>${item.name}</strong>
@@ -729,23 +737,6 @@
     });
 
     renderPromo();
-
-    document.querySelectorAll('[data-scroll-target]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.scrollTarget);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    if (window.location.hash === '#simulador') {
-      const simEl = document.getElementById('simulador');
-      if (simEl) {
-        window.setTimeout(() => {
-          simEl.scrollIntoView({ behavior: 'smooth' });
-          window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`);
-        }, 120);
-      }
-    }
   }
 
   /* 9. Page: ternos.html */

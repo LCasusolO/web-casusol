@@ -858,41 +858,6 @@ h3, h4 {
   max-width: 66ch;
 }
 
-/* Embedded Simulator inside promocion.html#simulador */
-.section-sim-embed {
-  background-color: var(--ivory);
-  border-top: 1px solid var(--line);
-}
-
-.sim-embed-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px 28px;
-  margin-bottom: 24px;
-}
-
-.sim-embed-copy {
-  max-width: 60ch;
-}
-
-.sim-embed-frame {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background-color: var(--white);
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(23, 50, 77, 0.08);
-}
-
-.sim-iframe-embedded {
-  display: block;
-  width: 100%;
-  height: clamp(620px, 78dvh, 800px);
-  border: 0;
-  background-color: var(--studio);
-}
-
 .uniform-filters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 260px));
@@ -2451,11 +2416,6 @@ h3, h4 {
   .sim-iframe-seamless {
     height: calc(100dvh - var(--header-height));
     min-height: 680px;
-  }
-
-  .sim-iframe-embedded {
-    height: 74dvh;
-    min-height: 560px;
   }
 }
 

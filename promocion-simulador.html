@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de casacas y poleras · Confecciones Casusol</title>
+  <meta name="description" content="Diseña tu casaca o polera de promoción combinando colores, mangas, cuellos, parches y bordados en el simulador de Confecciones Casusol.">
+  <link rel="icon" type="image/png" href="/assets/web/isotipo-sol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body class="page-inner" data-page="promocion">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand-link" href="/" aria-label="Confecciones Casusol, ir al inicio">
+        <img src="/assets/web/logo-wordmark-navy.png?v=2" alt="casusol" class="brand-logo" width="2200" height="466">
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="/uniformes">Uniformes</a>
+        <a href="/promocion" aria-current="page">Promoción</a>
+        <a href="/ternos">Ternos</a>
+        <a href="/ubicanos">Ubícanos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="bagTrigger" aria-label="Abrir carrito" aria-controls="cartDialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 4h2.5l2.2 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7.5H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/>
+            <circle cx="17" cy="19.5" r="1.4" fill="currentColor"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="bag-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-controls="mobileNavDialog" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="sim-workspace-stage" aria-label="Simulador interactivo de casacas y poleras">
+      <iframe
+        src="/simulador-studio"
+        class="sim-iframe-seamless"
+        allow="clipboard-write"
+        title="Simulador interactivo de casacas y poleras Confecciones Casusol"
+      ></iframe>
+    </section>
+
+    <div class="sim-workspace-foot">
+      <div class="shell sim-foot-inner">
+        <span>Exporta tu diseño o guarda tu combinación para cotizar con toda tu promoción.</span>
+        <div class="sim-foot-links">
+          <a href="/promocion">Volver a casacas y poleras</a>
+          <a href="/pedido">Ver carrito y pagar</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/web/logo-full-ivory.png" alt="casusol, Creciendo contigo" class="footer-logo" width="552" height="177" loading="lazy">
+        <p class="footer-copy">Confecciones Casusol. Uniformes escolares, casacas y poleras de promoción y alquiler de ternos en San Juan de Miraflores.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces de pie de página">
+        <a href="/uniformes">Uniformes</a>
+        <a href="/promocion">Promoción</a>
+        <a href="/ternos">Ternos</a>
+        <a href="/ubicanos">Ubícanos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/catalog-data.js?v=3" defer></script>
+  <script src="/app.js?v=3" defer></script>
+</body>
+</html>

@@ -5,6 +5,10 @@ RewriteEngine On
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
+# Redirect /promocion-simulador(.html) to /promocion/simulador
+RewriteCond %{THE_REQUEST} \s/+promocion-simulador(?:\.html)?[\s?] [NC]
+RewriteRule ^promocion-simulador(?:\.html)?$ /promocion/simulador [R=301,L]
+
 # Redirect /*.html to clean URLs (preserving query strings)
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteRule ^(.+)\.html$ /$1 [R=301,L,NE]
@@ -13,7 +17,16 @@ RewriteRule ^(.+)\.html$ /$1 [R=301,L,NE]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/$ /$1 [R=301,L]
 
+# Dedicated standalone simulator route
+RewriteRule ^promocion/simulador$ promocion-simulador.html [L]
+
 # Internally serve .html files for clean URLs
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
