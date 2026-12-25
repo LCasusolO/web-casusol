@@ -5,6 +5,10 @@ RewriteEngine On
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
+# Redirect /juegos/index.html to /juegos/
+RewriteCond %{THE_REQUEST} \s/+juegos/index\.html[\s?] [NC]
+RewriteRule ^juegos/index\.html$ /juegos/ [R=301,L]
+
 # Redirect /promocion-simulador(.html) to /promocion/simulador
 RewriteCond %{THE_REQUEST} \s/+promocion-simulador(?:\.html)?[\s?] [NC]
 RewriteRule ^promocion-simulador(?:\.html)?$ /promocion/simulador [R=301,L]

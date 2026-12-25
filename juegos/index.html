@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casusol Invaders · Edición Especial Papá · 20 niveles</title>
+<link rel="icon" type="image/png" href="/assets/web/isotipo-sol.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background: radial-gradient(ellipse at 50% 30%, #1c1430 0%, #07060d 70%);
+    font-family: "Press Start 2P", "Courier New", monospace; color: #f4e9d8;
+    overscroll-behavior: none; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  .cabinet {
+    max-width: 100%; padding: 16px 16px 10px; border-radius: 18px;
+    background: repeating-linear-gradient(90deg, #5b3920 0 6px, #523319 6px 9px, #60401f 9px 15px);
+    box-shadow: 0 0 0 4px #1d120a, 0 30px 70px #000c, inset 0 2px 0 #8a5a34;
+  }
+  .screen { position: relative; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 0 0 3px #111; }
+  canvas {
+    display: block; aspect-ratio: 4 / 3; image-rendering: pixelated; touch-action: none;
+    width: min(calc(100vw - 48px), calc((100dvh - 110px) * 4 / 3), 1000px); max-width: 100%; height: auto;
+  }
+  .screen::before, .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .screen::before { background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .28) 0 1px, transparent 1px 3px); }
+  .screen::after { background: radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / .55) 100%); box-shadow: inset 0 0 60px #000; }
+  .plate {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px;
+    font-size: clamp(7px, 2.2vw, 10px); letter-spacing: .08em; color: #f2d6ac; white-space: nowrap;
+  }
+  .stripes { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 12px; }
+  .stripes i { display: block; height: 3px; }
+  .touch { display: none; touch-action: none; }
+  .touch button {
+    font: inherit; color: #f4e9d8; background: #3a2414; border: 2px solid #e86a17; border-radius: 10px;
+    min-width: 44px; min-height: 44px; padding: 4px 6px; display: grid; place-items: center;
+    touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .touch button:active, .touch button.active { background: #e86a17; color: #000; }
+  .touch button.is-muted { border-color: #6b6578; color: #9c96aa; background: #1f1a29; }
+  .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .meta button { font-size: clamp(8px, 2.5vw, 10px); white-space: nowrap; }
+  .controls { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+  .dpad {
+    --cell: clamp(44px, 13vw, 54px); display: grid;
+    grid-template-columns: repeat(3, var(--cell)); grid-template-rows: repeat(3, var(--cell));
+    gap: 4px; flex-shrink: 0;
+  }
+  .dpad button { width: 100%; height: 100%; font-size: 16px; padding: 0; }
+  .dpad .pivot { grid-area: 2 / 2; background: #23150c; border-radius: 6px; }
+  .dpad .u { grid-area: 1 / 2; }
+  .dpad .l { grid-area: 2 / 1; }
+  .dpad .r { grid-area: 2 / 3; }
+  .dpad .d { grid-area: 3 / 2; }
+  .fire {
+    width: clamp(82px, 24vw, 102px); height: clamp(82px, 24vw, 102px); border-radius: 50%;
+    background: #7a2a14; font-size: clamp(9px, 2.8vw, 11px); flex-shrink: 0;
+  }
+  @media (pointer: coarse), (hover: none) {
+    body { justify-content: center; gap: 10px; }
+    .cabinet { padding: 8px 8px 6px; border-radius: 12px; }
+    .plate { margin-top: 6px; }
+    .plate .hint { display: none; }
+    canvas { width: min(calc(100vw - 32px), max(160px, calc((100dvh - 275px) * 4 / 3)), 720px); }
+    .touch { display: flex; flex-direction: column; gap: 10px; width: min(100%, 480px); }
+  }
+  @media (pointer: coarse) and (orientation: landscape), (hover: none) and (orientation: landscape) {
+    body {
+      display: grid; height: 100dvh; grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr; grid-template-areas: "dpad screen meta" "dpad screen fire";
+      align-items: center; justify-items: center; gap: 6px 10px;
+    }
+    .cabinet { grid-area: screen; padding: 6px; }
+    .plate { display: none; }
+    canvas { width: min(max(200px, calc(100vw - 320px)), max(160px, calc((100dvh - 30px) * 4 / 3)), 720px); }
+    .touch, .controls { display: contents; }
+    .dpad { grid-area: dpad; --cell: clamp(44px, 12.5dvh, 52px); align-self: center; }
+    .meta { grid-area: meta; width: auto; grid-template-columns: repeat(2, minmax(58px, 1fr)); align-self: end; }
+    .meta button { font-size: 8px; padding: 4px 5px; }
+    .fire { grid-area: fire; align-self: start; width: clamp(78px, 24dvh, 96px); height: clamp(78px, 24dvh, 96px); font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+  <div class="cabinet">
+    <div class="screen"><canvas id="game" width="640" height="480" aria-label="Casusol Invaders - Edición Especial"></canvas></div>
+    <div class="plate">
+      <span>CASUSOL ARCADE 2600</span>
+      <span class="stripes"><i style="background:#d83a2b"></i><i style="background:#e86a17"></i><i style="background:#f2c12e"></i><i style="background:#3fb6a8"></i></span>
+      <span class="hint">M: SONIDO</span>
+    </div>
+  </div>
+  <div class="touch" role="group" aria-label="Controles táctiles">
+    <div class="meta">
+      <button type="button" data-k="KeyP" aria-label="Pausa">PAUSA</button>
+      <button type="button" data-k="Escape" aria-label="Menú o volver">MENÚ</button>
+      <button type="button" data-k="KeyM" id="btn-mute" aria-label="Activar o silenciar sonido" aria-pressed="false">AUDIO</button>
+      <button type="button" data-k="Enter" aria-label="Iniciar o confirmar">START</button>
+    </div>
+    <div class="controls">
+      <div class="dpad">
+        <button type="button" data-k="ArrowUp" class="u" aria-label="Arriba">▲</button>
+        <button type="button" data-k="ArrowLeft" class="l" aria-label="Izquierda">◀</button>
+        <span class="pivot" aria-hidden="true"></span>
+        <button type="button" data-k="ArrowRight" class="r" aria-label="Derecha">▶</button>
+        <button type="button" data-k="ArrowDown" class="d" aria-label="Abajo">▼</button>
+      </div>
+      <button type="button" data-k="Space" class="fire" aria-label="Disparar">FUEGO</button>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const cv = document.getElementById('game'), ctx = cv.getContext('2d');
+const W = 640, H = 480, TOP = 32, PY = H - 28, MAXLV = 20;
+const C = { bg:'#05040b', cream:'#f4e9d8', orange:'#e86a17', yellow:'#f2c12e', red:'#d83a2b', teal:'#3fb6a8',
+            blue:'#4a7bd8', purple:'#a35bd6', green:'#6cc24a', pink:'#e8579a', gray:'#6b6578', dim:'#2a2535' };
+const TIER = ['CADETE', 'PILOTO', 'COMANDANTE', 'LEYENDA'];
+const DIFF = ['BÁSICO', 'INTERMEDIO', 'AVANZADO', 'EXPERTO'];
+const TC = [C.green, C.yellow, C.orange, C.red];
+const NAMES = ['Sector Casusol', 'Patrulla estelar', 'Formación abierta', 'Punta de flecha', 'La nave nodriza',
+  'Blindados', 'Diamante Casusol', 'Columnas de fuego', 'Fortaleza espacial', 'El acorazado',
+  'Ataque en picada', 'Flecha negra', 'Nebulosa Casusol', 'Muralla de acero', 'El coloso',
+  'Tormenta solar', 'Enjambre cósmico', 'Cristal letal', 'Último muro', 'El emperador'];
+const NEWS = {
+  1: '¡Bienvenido, Papá Casusol! Defiende la base',
+  2: 'La flota avanza hacia el Sector Casusol',
+  3: 'Busca los huecos, Cadete Casusol',
+  4: 'NUEVO: te apuntan, esquiva con calma',
+  5: '¡JEFE! Demuestra el poder Casusol',
+  6: 'NUEVO: los azules aguantan 2 golpes',
+  7: 'Brillas como un diamante, Piloto Casusol',
+  8: 'Nada detiene a la nave Casusol-01',
+  9: '¡A un paso del acorazado, Casusol!',
+  10: '¡JEFE! Esquiva su abanico, Piloto Casusol',
+  11: 'NUEVO: kamikazes lanzándose hacia ti',
+  12: 'El Comandante Casusol toma el mando',
+  13: 'Resiste en la Nebulosa Casusol',
+  14: 'NUEVO: los plateados aguantan 3 golpes',
+  15: '¡JEFE! El coloso lanza kamikazes',
+  16: 'NUEVO: disparos triples. ¡Tú puedes, Papá!',
+  17: 'La galaxia corea el apellido Casusol',
+  18: 'Solo una Leyenda Casusol llega hasta aquí',
+  19: 'Sin escudos. Solo el talento Casusol.',
+  20: '¡JEFE FINAL! Haz historia, Papá Casusol'
+};
+const BOSS_NAMES = { 5: 'LA NODRIZA VS CASUSOL', 10: 'ACORAZADO VS CASUSOL', 15: 'EL COLOSO VS CASUSOL', 20: 'EMPERADOR VS CASUSOL' };
+const CHEERS = ['¡VAMOS CASUSOL!', '¡GRANDE PAPÁ CASUSOL!', '¡IMPARABLE CASUSOL!', '¡GENIO CASUSOL!'];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- Configuración de los 20 niveles ---------- */
+function cfg(n) {
+  const boss = n % 5 === 0, tier = Math.floor((n - 1) / 5);
+  const PAT = { 1:'rect', 2:'rect', 3:'gaps', 4:'v', 6:'rect', 7:'diamond', 8:'gaps', 9:'frame', 11:'rect', 12:'v',
+                13:'diamond', 14:'frame', 16:'rect', 17:'gaps', 18:'diamond', 19:'frame' };
+  let rows = Math.min(3 + Math.floor((n - 1) / 4), 5), cols = Math.min(7 + Math.floor((n - 1) / 3), 11);
+  if (boss) { rows = { 5: 1, 10: 2, 15: 2, 20: 3 }[n]; cols = { 5: 6, 10: 7, 15: 8, 20: 9 }[n]; }
+  return {
+    n, boss, tier, rows, cols, pat: boss ? 'rect' : PAT[n],
+    speed: 18 + n * 1.6, fire: (.45 + n * .11) * (boss ? .5 : 1), bs: 170 + n * 8,
+    shields: n <= 4 ? 4 : n <= 9 ? 3 : n <= 14 ? 2 : n <= 18 ? 1 : 0,
+    armor: n >= 6 ? Math.min(.12 + (n - 6) * .035, .5) : 0,
+    heavy: n >= 14 ? Math.min(.08 + (n - 14) * .03, .25) : 0,
+    aim: n >= 4 ? Math.min(.15 + (n - 4) * .04, .7) : 0,
+    dive: n >= 11 ? (n - 10) * .07 : 0,
+    triple: n >= 16 ? .15 + (n - 16) * .05 : 0,
+    bossHp: 15 + n * 2,
+  };
+}
+function keep(pat, r, c, rows, cols) {
+  const mid = (cols - 1) / 2;
+  switch (pat) {
+    case 'gaps': return c % 4 !== 3;
+    case 'v': return Math.abs(c - mid) <= mid + .5 - r * .9;
+    case 'diamond': return Math.abs(c - mid) / (mid + .5) + Math.abs(r - (rows - 1) / 2) / (rows / 2) <= 1.15;
+    case 'frame': return r === 0 || r === rows - 1 || c === 0 || c === cols - 1 || (r + c) % 2 === 0;
+    default: return true;
+  }
+}
+
+/* ---------- Entrada ---------- */
+const keys = new Set(), pressed = new Set();
+const MAP = { up:['ArrowUp','KeyW'], down:['ArrowDown','KeyS'], left:['ArrowLeft','KeyA'], right:['ArrowRight','KeyD'],
+  fire:['Space'], start:['Enter','NumpadEnter','Space'], pause:['KeyP'], back:['Escape','Backspace'], mute:['KeyM'] };
+const held = a => MAP[a].some(k => keys.has(k));
+const hit = a => MAP[a].some(k => pressed.has(k));
+addEventListener('keydown', e => {
+  if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Backspace'].includes(e.code)) e.preventDefault();
+  if (!e.repeat) pressed.add(e.code);
+  keys.add(e.code); initAudio();
+});
+addEventListener('keyup', e => keys.delete(e.code));
+const touchBtns = document.querySelectorAll('.touch button');
+addEventListener('blur', () => { keys.clear(); touchBtns.forEach(b => b.classList.remove('active')); });
+touchBtns.forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { b.setPointerCapture(e.pointerId); } catch {}
+    keys.add(k); pressed.add(k); b.classList.add('active'); initAudio();
+  });
+  const up = () => { keys.delete(k); b.classList.remove('active'); };
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
+});
+
+/* ---------- Sonido ---------- */
+let actx = null, muted = false;
+const muteBtn = document.getElementById('btn-mute');
+function syncMuteBtn() {
+  if (!muteBtn) return;
+  muteBtn.classList.toggle('is-muted', muted);
+  muteBtn.setAttribute('aria-pressed', String(muted));
+  muteBtn.textContent = muted ? 'MUDO' : 'AUDIO';
+}
+function toggleMute() { muted = !muted; syncMuteBtn(); }
+function initAudio() {
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
+  else if (actx.state === 'suspended') actx.resume();
+}
+function beep(f = 440, d = .08, type = 'square', vol = .05, slide = 0, delay = 0) {
+  if (!actx || muted) return;
+  const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + .02);
+}
+const sfx = {
+  blip: () => beep(660, .05), select: () => beep(880, .1, 'square', .05, 300),
+  shoot: () => beep(900, .08, 'square', .03, -600), boom: () => beep(160, .2, 'sawtooth', .06, -110),
+  clink: () => beep(1400, .04, 'square', .03), bossHit: () => beep(220, .05, 'square', .04),
+  lose: () => beep(220, .45, 'sawtooth', .07, -170), dive: () => beep(500, .35, 'square', .025, -350),
+  step: i => beep([98, 92, 87, 82][i % 4], .07, 'square', .05),
+  power: () => [523, 784, 1047].forEach((f, i) => beep(f, .08, 'triangle', .06, 0, i * .06)),
+  oneup: () => [660, 880, 660, 1320].forEach((f, i) => beep(f, .08, 'square', .05, 0, i * .08)),
+  bossShot: () => beep(300, .15, 'sawtooth', .04, -150),
+  bigBoom: () => { beep(90, .8, 'sawtooth', .09, -60); beep(60, 1, 'square', .06, -30, .1); },
+  win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => beep(f, .14, 'square', .05, 0, i * .1)),
+};
+
+/* ---------- Dibujo ---------- */
+const FONT = '"Press Start 2P", "Courier New", monospace';
+function txt(s, x, y, size, col, align = 'center') {
+  ctx.font = `${size}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(s, x, y);
+}
+function sprite(rows, cx, cy, s, col) {
+  const w = rows[0].length * s, h = rows.length * s, x0 = Math.round(cx - w / 2), y0 = Math.round(cy - h / 2);
+  ctx.fillStyle = col;
+  for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++)
+    if (rows[r][c] === 'X') ctx.fillRect(x0 + c * s, y0 + r * s, s, s);
+}
+function panel(y, h) {
+  ctx.fillStyle = 'rgba(5,4,11,.9)'; ctx.fillRect(36, y, W - 72, h);
+  ctx.strokeStyle = C.orange; ctx.lineWidth = 3; ctx.strokeRect(36, y, W - 72, h);
+}
+const blink = () => (time * 2.5 | 0) % 2 === 0;
+const pad = n => String(n).padStart(6, '0');
+const pad2 = n => String(n).padStart(2, '0');
+
+const SPR = [
+  [["...XX...","..XXXX..",".XXXXXX.","XX.XX.XX","XXXXXXXX","..X..X..",".X.XX.X.","X.X..X.X"],
+   ["...XX...","..XXXX..",".XXXXXX.","XX.XX.XX","XXXXXXXX",".X.XX.X.","X......X",".X....X."]],
+  [["..X.....X..","...X...X...","..XXXXXXX..",".XX.XXX.XX.","XXXXXXXXXXX","X.XXXXXXX.X","X.X.....X.X","...XX.XX..."],
+   ["..X.....X..","X..X...X..X","X.XXXXXXX.X","XXX.XXX.XXX","XXXXXXXXXXX",".XXXXXXXXX.","..X.....X..",".X.......X."]],
+  [["....XXXX....",".XXXXXXXXXX.","XXXXXXXXXXXX","XXX..XX..XXX","XXXXXXXXXXXX","...XX..XX...","..XX.XX.XX..","XX........XX"],
+   ["....XXXX....",".XXXXXXXXXX.","XXXXXXXXXXXX","XXX..XX..XXX","XXXXXXXXXXXX","..XXX..XXX..",".XX..XX..XX.","..XX....XX.."]],
+];
+const ACOL = [C.pink, C.teal, C.yellow];
+const SHIP = ["......X......",".....XXX.....",".....XXX.....",".XXXXXXXXXXX.","XXXXXXXXXXXXX","XXXXXXXXXXXXX","XXXXXXXXXXXXX"];
+const UFO = [".....XXXXXX.....","...XXXXXXXXXX...","..XXXXXXXXXXXX..",".XX.XX.XX.XX.XX.","XXXXXXXXXXXXXXXX","..XXX..XX..XXX..","...X........X..."];
+const BOSS = ["......XXXXXXXX......","...XXXXXXXXXXXXXX...",".XXXXXXXXXXXXXXXXXX.","XX..XX..XXXX..XX..XX",
+  "XXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXX","..XXX..XXXXXX..XXX..",".XX....XX..XX....XX.","XX....XX....XX....XX"];
+const HEART = [".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."];
+const PUPS = {
+  D: { col: C.blue, name: 'DOBLE', msg: '¡DOBLE CASUSOL!' },
+  R: { col: C.orange, name: 'RÁPIDO', msg: '¡MODO CASUSOL!' },
+  S: { col: C.teal, name: 'ESCUDO', msg: '¡ESCUDO CASUSOL!' },
+  V: { col: C.red, name: '+1 VIDA', msg: '¡+1 VIDA CASUSOL!' }
+};
+
+/* ---------- Efectos ---------- */
+let parts = [], floaters = [], shakeT = 0;
+const stars = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: Math.random() < .2 ? 2 : 1, sp: rnd(8, 40) }));
+function burst(x, y, col, n = 10, sp = 160) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = sp * (.3 + Math.random());
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .4 + Math.random() * .5, col });
+  }
+}
+const floater = (s, x, y, col = C.cream) => {
+  const text = String(s), hw = text.length * 4 + 10;
+  floaters.push({ s: text, x: clamp(x, hw, W - hw), y, col, life: 1.25 });
+};
+const shake = t => shakeT = Math.max(shakeT, t);
+function updFx(dt) {
+  for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 220 * dt; p.life -= dt; }
+  parts = parts.filter(p => p.life > 0);
+  for (const f of floaters) { f.y -= 30 * dt; f.life -= dt; }
+  floaters = floaters.filter(f => f.life > 0);
+  for (const s of stars) { s.y += s.sp * dt; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
+}
+function drawFx() {
+  for (const p of parts) { ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = p.col; ctx.fillRect(p.x - 2, p.y - 2, 4, 4); }
+  ctx.globalAlpha = 1;
+  for (const f of floaters) { ctx.globalAlpha = Math.min(1, f.life * 2); txt(f.s, f.x, f.y, 8, f.col); }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- Estado global ---------- */
+const SAVE_KEY = 'invasores20';
+let save = { unlocked: 1, best: 0, champion: false };
+try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch {}
+const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch {} };
+
+let state = 'title', menuIdx = 0, selIdx = 0, time = 0, clearT = 0, bonus = 0;
+let level = 1, score = 0, levelStartScore = 0, lives = 3, nextLife = 10000;
+function addScore(n) {
+  score += n;
+  if (score >= nextLife) { nextLife += 10000; if (lives < 6) { lives++; sfx.oneup(); floater('¡VIDA EXTRA, CASUSOL!', W / 2, H / 2, C.green); } }
+}
+function loseLife() { lives--; if (lives <= 0) { lose(); return false; } return true; }
+function win() {
+  if (state !== 'play') return;
+  state = 'clear'; clearT = 0; bonus = level * 200 + lives * 100;
+  addScore(bonus);
+  save.unlocked = Math.max(save.unlocked, Math.min(level + 1, MAXLV));
+  if (level === MAXLV) save.champion = true;
+  save.best = Math.max(save.best, score); persist(); sfx.win();
+}
+function lose() {
+  if (state !== 'play') return;
+  state = 'over'; save.best = Math.max(save.best, score); persist();
+}
+
+/* =================== EL JUEGO =================== */
+const G = {
+  init(n) {
+    const P = this.P = cfg(n);
+    const types = r => r === 0 ? 0 : (r <= Math.floor(P.rows / 2) ? 1 : 2);
+    const sx = 44, sy = 30;
+    this.ox = (W - (P.cols - 1) * sx) / 2; this.oy = TOP + (P.boss ? 118 : 52); this.dir = 1;
+    this.aliens = [];
+    for (let r = 0; r < P.rows; r++) for (let c = 0; c < P.cols; c++) {
+      if (!keep(P.pat, r, c, P.rows, P.cols)) continue;
+      const hp = Math.random() < P.heavy ? 3 : Math.random() < P.armor ? 2 : 1;
+      this.aliens.push({ sx: c * sx, sy: r * sy, x: 0, y: 0, t: types(r), hp, maxhp: hp, st: 'form', flash: 0, dt: 0 });
+    }
+    this.place(); this.total = this.aliens.length;
+    this.boss = P.boss ? { hp: P.bossHp, max: P.bossHp, x: W / 2, y: TOP + 64, t: 0, atk: 2.5, spawn: 3, flash: 0,
+      col: { 5: C.red, 10: C.purple, 15: C.orange, 20: C.pink }[n] } : null;
+    this.px = W / 2; this.bullets = []; this.eb = []; this.pups = [];
+    this.inv = 1.5; this.cool = 0; this.fireT = 1.5; this.diveT = 2.5; this.ufo = null; this.ufoT = rnd(12, 20);
+    this.frame = 0; this.animT = 0; this.stepN = 0; this.done = false; this.endT = 0;
+    this.dbl = 0; this.rapid = 0; this.shield = false; this.kills = 0;
+    this.blocks = [];
+    for (let i = 0; i < P.shields; i++) {
+      const cx = (i + 1) * W / (P.shields + 1);
+      for (let bx = 0; bx < 8; bx++) for (let by = 0; by < 5; by++) {
+        if ((by === 4 && bx >= 2 && bx <= 5) || (by === 0 && (bx === 0 || bx === 7))) continue;
+        this.blocks.push({ x: cx - 32 + bx * 8, y: H - 112 + by * 8 });
+      }
+    }
+  },
+  place() { for (const a of this.aliens) if (a.st === 'form') { a.x = this.ox + a.sx; a.y = this.oy + a.sy; } },
+  finish() { if (this.done) return; this.done = true; this.endT = 1.4; this.eb = []; },
+  hitBlock(b) {
+    for (let i = 0; i < this.blocks.length; i++) {
+      const k = this.blocks[i];
+      if (b.x >= k.x - 1 && b.x <= k.x + 9 && b.y >= k.y && b.y <= k.y + 8) { this.blocks.splice(i, 1); b.dead = true; return true; }
+    }
+    return false;
+  },
+  damage(a) {
+    a.hp--; a.flash = .08;
+    if (a.hp <= 0) {
+      const pts = [30, 20, 10][a.t] * (this.P.tier + 1) * a.maxhp * (a.st === 'dive' ? 2 : 1);
+      addScore(pts); burst(a.x, a.y, ACOL[a.t], 14); sfx.boom();
+      this.kills++;
+      if (this.kills % 10 === 0 && !this.done) floater(CHEERS[(this.kills / 10 - 1) % CHEERS.length], W / 2, TOP + 48, C.yellow);
+      else if (a.st === 'dive') floater(pts, a.x, a.y, C.yellow);
+      if (Math.random() < .07) {
+        const r = Math.random(), type = r < .35 ? 'D' : r < .65 ? 'R' : r < .9 ? 'S' : 'V';
+        this.pups.push({ x: a.x, y: a.y, type });
+      }
+    } else { sfx.clink(); addScore(5); burst(a.x, a.y, C.cream, 4, 80); }
+  },
+  hitBoss() {
+    const B = this.boss; B.hp--; B.flash = .06; addScore(10); sfx.bossHit(); burst(B.x + rnd(-30, 30), B.y + 10, B.col, 4, 90);
+    if (B.hp <= 0) {
+      const pts = 2000 * (this.P.tier + 1);
+      addScore(pts); floater(`+${pts} ¡GRANDE CASUSOL!`, W / 2, B.y, C.yellow);
+      for (let i = 0; i < 8; i++) burst(B.x + rnd(-40, 40), B.y + rnd(-15, 15), [B.col, C.yellow, C.cream][i % 3], 20, 240);
+      for (const a of this.aliens) { burst(a.x, a.y, ACOL[a.t], 10); a.hp = 0; }
+      shake(.8); sfx.bigBoom(); this.boss = null; this.finish();
+    }
+  },
+  enemyShot(x, y, vx, vy) { this.eb.push({ x, y, vx, vy }); },
+  aimed(x, y, speed, off = 0) {
+    const a = Math.atan2(PY - y, this.px - x) + off;
+    this.enemyShot(x, y, Math.cos(a) * speed, Math.sin(a) * speed);
+  },
+  update(dt) {
+    const P = this.P;
+    const mv = (held('right') ? 1 : 0) - (held('left') ? 1 : 0);
+    this.px = clamp(this.px + mv * 310 * dt, 24, W - 24);
+    for (const a of this.aliens) a.flash -= dt;
+    if (this.dbl > 0) this.dbl -= dt;
+    if (this.rapid > 0) this.rapid -= dt;
+    if (this.inv > 0) this.inv -= dt;
+    this.cool -= dt;
+
+    if (this.done) {
+      for (const b of this.bullets) b.y -= 560 * dt;
+      this.bullets = this.bullets.filter(b => b.y > TOP);
+      this.endT -= dt; if (this.endT <= 0) win();
+      return;
+    }
+
+    // Disparo del jugador (mantén ESPACIO para disparo automático)
+    const per = this.dbl > 0 ? 2 : 1, max = (this.rapid > 0 ? 5 : 2) * per, cd = this.rapid > 0 ? .12 : .32;
+    if ((hit('fire') || held('fire')) && this.cool <= 0 && this.bullets.length + per <= max) {
+      if (per === 2) this.bullets.push({ x: this.px - 9, y: PY - 10 }, { x: this.px + 9, y: PY - 10 });
+      else this.bullets.push({ x: this.px, y: PY - 14 });
+      this.cool = cd; sfx.shoot();
+    }
+
+    // Formación
+    const form = this.aliens.filter(a => a.st === 'form');
+    if (this.aliens.length) {
+      const spd = P.speed * (1 + Math.max(0, 1 - this.aliens.length / this.total) * 2.2);
+      let minX = Infinity, maxX = -Infinity;
+      for (const a of this.aliens) { minX = Math.min(minX, this.ox + a.sx); maxX = Math.max(maxX, this.ox + a.sx); }
+      const dx = this.dir * spd * dt;
+      if ((this.dir > 0 && maxX + 20 + dx > W - 8) || (this.dir < 0 && minX - 20 + dx < 8)) { this.dir *= -1; this.oy += P.boss ? (this.oy < TOP + 190 ? 8 : 0) : (P.cols >= 10 ? 6 : 8); }
+      else this.ox += dx;
+      this.place();
+      this.animT += dt * spd / 28;
+      if (this.animT > 1) { this.animT = 0; this.frame ^= 1; sfx.step(this.stepN++); }
+      let maxY = 0; for (const a of form) maxY = Math.max(maxY, a.y);
+      if (form.length && maxY + 12 >= PY - 14) { lives = 0; shake(.6); sfx.lose(); burst(this.px, PY, C.orange, 40); return lose(); }
+      if (maxY + 12 > H - 125) for (const a of form)
+        this.blocks = this.blocks.filter(k => !(Math.abs(k.x + 4 - a.x) < 20 && Math.abs(k.y + 4 - a.y) < 16));
+    }
+
+    // Kamikazes
+    if (P.dive > 0 && form.length) {
+      this.diveT -= dt;
+      if (this.diveT <= 0) {
+        this.diveT = rnd(.6, 1.6) / P.dive;
+        const a = form[Math.random() * form.length | 0]; a.st = 'dive'; a.dt = 0; a.shot = false; sfx.dive();
+      }
+    }
+    let playerHit = false;
+    for (const a of this.aliens) {
+      if (a.st === 'dive') {
+        a.dt += dt; a.y += (140 + P.n * 5) * dt;
+        a.x += Math.sign(this.px - a.x) * Math.min(Math.abs(this.px - a.x), 90 * dt) + Math.cos(a.dt * 5) * 70 * dt;
+        if (P.triple > 0 && !a.shot && a.y > H / 2 - 40) { a.shot = true; this.aimed(a.x, a.y + 10, P.bs); }
+        if (this.inv <= 0 && Math.abs(a.x - this.px) < 22 && Math.abs(a.y - PY) < 16) { a.hp = 0; burst(a.x, a.y, ACOL[a.t], 14); playerHit = true; }
+        if (a.y > H + 20) { a.st = 'ret'; a.y = TOP - 10; a.x = this.ox + a.sx; }
+      } else if (a.st === 'ret') {
+        const tx = this.ox + a.sx, ty = this.oy + a.sy, d = Math.hypot(tx - a.x, ty - a.y);
+        if (d < 4) a.st = 'form';
+        else { const s = Math.min(d, 220 * dt); a.x += (tx - a.x) / d * s; a.y += (ty - a.y) / d * s; }
+      }
+    }
+
+    // Jefe
+    if (this.boss) {
+      const B = this.boss; B.t += dt; B.flash -= dt;
+      const ph2 = B.hp < B.max / 2, sp = (ph2 ? 1.3 : .8) * (1 + P.tier * .15);
+      B.x = W / 2 + Math.sin(B.t * sp * .9) * (W / 2 - 60); B.y = TOP + 62 + Math.sin(B.t * 1.7) * 8;
+      B.atk -= dt;
+      if (B.atk <= 0) {
+        B.atk = Math.max(.55, 1.7 - P.n * .045) * (ph2 ? .7 : 1);
+        const opts = ['aim', 'fan']; if (P.n >= 10) opts.push('fan'); if (P.n >= 15) opts.push('rain');
+        const o = opts[Math.random() * opts.length | 0];
+        if (o === 'aim') [-.12, 0, .12].forEach(off => this.aimed(B.x, B.y + 20, P.bs, off));
+        else if (o === 'fan') {
+          const k = P.n >= 20 ? 9 : P.n >= 10 ? 7 : 5;
+          for (let i = 0; i < k; i++) { const a = Math.PI / 2 + (i / (k - 1) - .5) * 1.3; this.enemyShot(B.x, B.y + 20, Math.cos(a) * P.bs * .8, Math.sin(a) * P.bs * .8); }
+        } else for (let i = 0; i < 8; i++) this.enemyShot(rnd(20, W - 20), TOP + 10 - rnd(0, 60), 0, P.bs * .7);
+        sfx.bossShot();
+      }
+      if (P.n >= 15 && ph2) {
+        B.spawn -= dt;
+        if (B.spawn <= 0) {
+          B.spawn = P.n >= 20 ? 2 : 3;
+          this.aliens.push({ sx: rnd(0, (P.cols - 1) * 44), sy: 0, x: B.x, y: B.y + 20, t: 0, hp: 1, maxhp: 1, st: 'dive', dt: 0, flash: 0 });
+          this.total = Math.max(this.total, this.aliens.length); sfx.dive();
+        }
+      }
+    }
+
+    // Balas del jugador
+    for (const b of this.bullets) {
+      b.y -= 560 * dt;
+      if (b.y < TOP) { b.dead = true; continue; }
+      for (const a of this.aliens) if (a.hp > 0 && Math.abs(b.x - a.x) < 17 && Math.abs(b.y - a.y) < 13) { b.dead = true; this.damage(a); break; }
+      if (b.dead) continue;
+      if (this.boss && Math.abs(b.x - this.boss.x) < 40 && Math.abs(b.y - this.boss.y) < 18) { b.dead = true; this.hitBoss(); continue; }
+      if (this.ufo && Math.abs(b.x - this.ufo.x) < 18 && Math.abs(b.y - this.ufo.y) < 9) {
+        const pts = [100, 150, 300][Math.random() * 3 | 0] * (P.tier + 1);
+        addScore(pts); floater(`+${pts} ¡GRAN TIRO CASUSOL!`, this.ufo.x, this.ufo.y, C.yellow); burst(this.ufo.x, this.ufo.y, C.red, 30); sfx.power();
+        this.ufo = null; b.dead = true; continue;
+      }
+      this.hitBlock(b);
+    }
+    this.bullets = this.bullets.filter(b => !b.dead);
+    this.aliens = this.aliens.filter(a => a.hp > 0);
+    if (this.done) return;
+    if (!this.aliens.length && !this.boss) { this.finish(); return; }
+
+    // Disparos enemigos
+    this.fireT -= dt;
+    if (this.fireT <= 0) {
+      const bottoms = {};
+      for (const a of this.aliens) if (a.st === 'form' && (!bottoms[a.sx] || a.y > bottoms[a.sx].y)) bottoms[a.sx] = a;
+      const list = Object.values(bottoms);
+      if (list.length) {
+        this.fireT = rnd(.4, 1.6) / P.fire;
+        const sh = Math.random() < P.aim ? list.reduce((p, q) => Math.abs(q.x - this.px) < Math.abs(p.x - this.px) ? q : p)
+                                         : list[Math.random() * list.length | 0];
+        if (Math.random() < P.triple) [-70, 0, 70].forEach(vx => this.enemyShot(sh.x, sh.y + 12, vx, P.bs));
+        else this.enemyShot(sh.x, sh.y + 12, 0, P.bs);
+      }
+    }
+    for (const e of this.eb) {
+      e.x += e.vx * dt; e.y += e.vy * dt;
+      if (e.y > H || e.x < -10 || e.x > W + 10) { e.dead = true; continue; }
+      if (e.y > H - 130 && this.hitBlock(e)) continue;
+      if (this.inv <= 0 && Math.abs(e.x - this.px) < 18 && e.y > PY - 12 && e.y < PY + 12) { e.dead = true; playerHit = true; }
+    }
+    this.eb = this.eb.filter(e => !e.dead);
+
+    // Potenciadores
+    for (const p of this.pups) {
+      p.y += 90 * dt;
+      if (Math.abs(p.x - this.px) < 24 && Math.abs(p.y - PY) < 16) {
+        p.dead = true; sfx.power(); floater(PUPS[p.type].msg, this.px, PY - 30, PUPS[p.type].col);
+        if (p.type === 'D') this.dbl = 12; else if (p.type === 'R') this.rapid = 12;
+        else if (p.type === 'S') this.shield = true; else if (lives < 6) lives++;
+      } else if (p.y > H) p.dead = true;
+    }
+    this.pups = this.pups.filter(p => !p.dead);
+
+    // Platillo misterioso
+    this.ufoT -= dt;
+    if (!this.ufo && !this.boss && this.ufoT <= 0) {
+      const d = Math.random() < .5 ? 1 : -1;
+      this.ufo = { x: d > 0 ? -30 : W + 30, y: TOP + 22, vx: d * 110 }; this.ufoT = rnd(15, 25);
+    }
+    if (this.ufo) {
+      this.ufo.x += this.ufo.vx * dt;
+      if ((time * 8 | 0) % 2) beep(1200, .03, 'sine', .012);
+      if (this.ufo.x < -40 || this.ufo.x > W + 40) this.ufo = null;
+    }
+
+    if (playerHit) {
+      if (this.shield) { this.shield = false; this.inv = 1; burst(this.px, PY, C.teal, 20); sfx.clink(); return; }
+      sfx.lose(); shake(.4); burst(this.px, PY, C.orange, 30); this.eb = []; this.dbl = this.rapid = 0;
+      if (loseLife()) this.inv = 2;
+    }
+  },
+  draw() {
+    for (const a of this.aliens) {
+      const col = a.flash > 0 ? '#ffffff' : a.hp >= 3 ? '#c9c9d6' : a.hp === 2 ? '#8fa8ff' : ACOL[a.t];
+      sprite(SPR[a.t][this.frame], a.x, a.y, 3, col);
+    }
+    if (this.boss) {
+      const B = this.boss;
+      sprite(BOSS, B.x, B.y, 4, B.flash > 0 ? '#ffffff' : B.col);
+      ctx.fillStyle = (time * 6 | 0) % 2 ? C.yellow : C.red;
+      ctx.fillRect(B.x - 26, B.y - 4, 6, 6); ctx.fillRect(B.x + 20, B.y - 4, 6, 6);
+      ctx.fillStyle = C.dim; ctx.fillRect(160, TOP + 6, 320, 8);
+      ctx.fillStyle = B.col; ctx.fillRect(160, TOP + 6, 320 * B.hp / B.max, 8);
+      ctx.strokeStyle = C.cream; ctx.lineWidth = 1; ctx.strokeRect(160, TOP + 6, 320, 8);
+      txt(BOSS_NAMES[this.P.n], W / 2, TOP + 22, 7, C.cream);
+    }
+    ctx.fillStyle = C.green; for (const k of this.blocks) ctx.fillRect(k.x, k.y, 8, 8);
+    if (this.ufo) sprite(UFO, this.ufo.x, this.ufo.y, 2, C.red);
+    for (const p of this.pups) {
+      ctx.fillStyle = PUPS[p.type].col; ctx.fillRect(p.x - 9, p.y - 7, 18, 14);
+      txt(p.type, p.x + 1, p.y + 1, 8, '#000');
+    }
+    if (this.inv <= 0 || (this.inv * 10 | 0) % 2) {
+      sprite(SHIP, this.px, PY, 3, this.rapid > 0 ? C.yellow : C.orange);
+      if (this.shield) { ctx.strokeStyle = C.teal; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(this.px, PY - 2, 26, 0, Math.PI * 2); ctx.stroke(); }
+    }
+    ctx.fillStyle = C.cream; for (const b of this.bullets) ctx.fillRect(b.x - 1.5, b.y - 8, 3, 10);
+    for (const e of this.eb) {
+      ctx.fillStyle = e.vx ? C.yellow : C.pink;
+      if (e.vx) ctx.fillRect(e.x - 3, e.y - 3, 6, 6); else ctx.fillRect(e.x - 2 + ((e.y / 6 | 0) % 2) * 2, e.y - 6, 3, 12);
+    }
+    ctx.fillStyle = C.orange; ctx.fillRect(0, H - 12, W, 2);
+    txt('BASE ESTELAR CASUSOL - NAVE C-01', W / 2, H - 5, 6, '#e86a17aa');
+    let sx = 10;
+    const ty = this.boss ? TOP + 36 : TOP + 24;
+    const tag = (s, col) => { txt(s, sx, ty, 8, col, 'left'); sx += s.length * 8 + 16; };
+    if (this.dbl > 0) tag(`DOBLE ${Math.ceil(this.dbl)}`, C.blue);
+    if (this.rapid > 0) tag(`RÁPIDO ${Math.ceil(this.rapid)}`, C.orange);
+    if (this.shield) tag('ESCUDO', C.teal);
+  },
+};
+
+/* ---------- Flujo de pantallas ---------- */
+function startLevel(n, fresh) {
+  level = n;
+  if (fresh) { score = 0; lives = 3; nextLife = 10000; }
+  levelStartScore = score; parts = []; floaters = [];
+  G.init(n); state = 'intro';
+}
+function menuItems() {
+  const it = [];
+  if (save.unlocked > 1) it.push({ label: `CONTINUAR - NIVEL ${save.unlocked}`, act: () => startLevel(save.unlocked, true) });
+  it.push({ label: 'NUEVA PARTIDA', act: () => startLevel(1, true) });
+  it.push({ label: 'ELEGIR NIVEL', act: () => { state = 'select'; selIdx = save.unlocked - 1; } });
+  it.push({ label: `SONIDO: ${muted ? 'NO' : 'SÍ'}`, act: () => { toggleMute(); } });
+  return it;
+}
+function update(dt) {
+  time += dt; if (shakeT > 0) shakeT -= dt;
+  updFx(dt);
+  if (hit('mute')) toggleMute();
+  switch (state) {
+    case 'title': {
+      const items = menuItems(); menuIdx = Math.min(menuIdx, items.length - 1);
+      if (hit('up')) { menuIdx = (menuIdx + items.length - 1) % items.length; sfx.blip(); }
+      if (hit('down')) { menuIdx = (menuIdx + 1) % items.length; sfx.blip(); }
+      if (hit('start')) { sfx.select(); items[menuIdx].act(); }
+      break;
+    }
+    case 'select':
+      if (hit('left')) { selIdx = (selIdx + 19) % 20; sfx.blip(); }
+      if (hit('right')) { selIdx = (selIdx + 1) % 20; sfx.blip(); }
+      if (hit('up')) { selIdx = (selIdx + 15) % 20; sfx.blip(); }
+      if (hit('down')) { selIdx = (selIdx + 5) % 20; sfx.blip(); }
+      if (hit('start')) { if (selIdx + 1 <= save.unlocked) { sfx.select(); startLevel(selIdx + 1, true); } else beep(110, .2, 'square', .05); }
+      else if (hit('back')) state = 'title';
+      break;
+    case 'intro':
+      if (hit('start')) { state = 'play'; sfx.select(); } else if (hit('back')) state = 'title';
+      break;
+    case 'play':
+      if (hit('pause') || hit('back')) { state = 'paused'; break; }
+      G.update(dt);
+      break;
+    case 'paused':
+      if (hit('pause') || hit('start')) state = 'play'; else if (hit('back')) state = 'title';
+      break;
+    case 'clear':
+      clearT += dt;
+      if (clearT > .6 && hit('start')) { if (level >= MAXLV) state = 'victory'; else startLevel(level + 1, false); }
+      else if (hit('back')) state = 'title';
+      break;
+    case 'over':
+      if (hit('start')) { score = levelStartScore; lives = 3; startLevel(level, false); } else if (hit('back')) state = 'title';
+      break;
+    case 'victory':
+      if (Math.random() < dt * 5) { burst(rnd(60, W - 60), rnd(60, 260), [C.red, C.yellow, C.teal, C.pink, C.green][Math.random() * 5 | 0], 36, 220); beep(rnd(300, 900), .1, 'triangle', .03); }
+      if (hit('start') || hit('back')) state = 'title';
+      break;
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') state = 'paused'; });
+
+/* ---------- Render ---------- */
+function drawHUD() {
+  const P = G.P;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, TOP); ctx.fillStyle = C.orange; ctx.fillRect(0, TOP - 2, W, 2);
+  txt(`NV.${pad2(level)}/${MAXLV} ${DIFF[P.tier]}`, 10, 10, 8, C.cream, 'left');
+  txt(`${TIER[P.tier]} CASUSOL`, 10, 22, 8, TC[P.tier], 'left');
+  txt(pad(score), W / 2, 16, 16, C.yellow);
+  for (let i = 0; i < Math.max(3, lives); i++) sprite(HEART, W - 16 - i * 18, 10, 2, i < lives ? C.red : C.dim);
+  txt(`RÉCORD ${pad(Math.max(save.best, score))}`, W - 10, 23, 8, C.gray, 'right');
+}
+function drawPips(y) {
+  const w = 20, gap = 6, x0 = W / 2 - (MAXLV * w + (MAXLV - 1) * gap) / 2;
+  for (let i = 1; i <= MAXLV; i++) {
+    const t = Math.floor((i - 1) / 5);
+    ctx.fillStyle = i < level ? TC[t] : i === level ? (blink() ? C.cream : TC[t]) : C.dim;
+    ctx.fillRect(x0 + (i - 1) * (w + gap), y, w, i % 5 === 0 ? 12 : 8);
+  }
+}
+function drawTitle() {
+  for (let i = 0; i < 7; i++) {
+    const x = ((time * 40 + i * 100) % (W + 100)) - 50;
+    sprite(SPR[i % 3][(time * 2 | 0) % 2], x, 462, 2, '#ffffff22');
+  }
+  txt('CASUSOL', W / 2 + 4, 78, 44, C.red); txt('CASUSOL', W / 2, 74, 44, C.yellow);
+  txt('INVADERS', W / 2 + 3, 123, 28, C.orange); txt('INVADERS', W / 2, 120, 28, C.cream);
+  txt('EDICIÓN ESPECIAL PARA PAPÁ - 20 NIVELES', W / 2, 152, 8, C.teal);
+  const f = (time * 2 | 0) % 2;
+  sprite(SPR[0][f], 190, 186, 2, ACOL[0]); txt('= 30 PTS', 214, 187, 8, C.cream, 'left');
+  sprite(SPR[1][f], 390, 186, 2, ACOL[1]); txt('= 20 PTS', 414, 187, 8, C.cream, 'left');
+  sprite(SPR[2][f], 190, 212, 2, ACOL[2]); txt('= 10 PTS', 214, 213, 8, C.cream, 'left');
+  sprite(UFO, 390, 212, 2, C.red); txt('= ???', 414, 213, 8, C.cream, 'left');
+  const items = menuItems();
+  items.forEach((it, i) => {
+    const y = 254 + i * 30, on = i === menuIdx;
+    txt(it.label, W / 2, y, 14, on ? C.orange : C.cream);
+    if (on && blink()) { txt('>', W / 2 - 210, y, 14, C.orange); txt('<', W / 2 + 210, y, 14, C.orange); }
+  });
+  txt(`RÉCORD CASUSOL ${pad(save.best)}${save.champion ? '  * LEYENDA *' : ''}`, W / 2, 388, 10, C.yellow);
+  txt('PARA PAPÁ CASUSOL, EL MEJOR HÉROE', W / 2, 416, 8, C.orange);
+  txt('FLECHAS: MOVER   ESPACIO: DISPARAR   P: PAUSA', W / 2, 438, 8, C.gray);
+}
+function drawSelect() {
+  txt('MISIÓN CASUSOL - ELIGE NIVEL', W / 2, 34, 16, C.orange);
+  txt('Supera cada reto para ascender, Papá Casusol', W / 2, 58, 8, C.gray);
+  const cw = 96, ch = 86, x0 = 100, y0 = 74;
+  for (let r = 0; r < 4; r++) {
+    txt(TIER[r], 52, y0 + r * 94 + 36, 8, TC[r]);
+    txt(DIFF[r], 52, y0 + r * 94 + 52, 8, C.gray);
+  }
+  for (let i = 0; i < MAXLV; i++) {
+    const n = i + 1, c = i % 5, r = Math.floor(i / 5), x = x0 + c * (cw + 8), y = y0 + r * 94;
+    const locked = n > save.unlocked, on = i === selIdx, boss = n % 5 === 0;
+    ctx.fillStyle = on ? '#2a1a10' : '#120f1a'; ctx.fillRect(x, y, cw, ch);
+    ctx.strokeStyle = on ? (blink() ? C.orange : C.yellow) : boss && !locked ? C.red : C.dim;
+    ctx.lineWidth = on ? 3 : 2; ctx.strokeRect(x, y, cw, ch);
+    txt(pad2(n), x + cw / 2, y + 18, 14, locked ? C.gray : C.cream);
+    if (boss) sprite(UFO, x + cw / 2, y + 44, 2, locked ? C.dim : C.red);
+    else sprite(SPR[r % 3][(time * 2 | 0) % 2], x + cw / 2, y + 44, 2, locked ? C.dim : TC[r]);
+    const done = n < save.unlocked || (n === MAXLV && save.champion);
+    const status = locked ? 'BLOQUEADO' : boss ? 'JEFE' : done ? 'SUPERADO' : 'NUEVO';
+    txt(status, x + cw / 2, y + 70, 8, locked ? C.dim : boss ? C.red : done ? C.teal : C.orange);
+  }
+  txt(`${pad2(selIdx + 1)}: ${NAMES[selIdx].toUpperCase()}`, W / 2, 454, 10, C.yellow);
+  txt('FLECHAS: MOVER   ENTER: JUGAR   ESC: VOLVER', W / 2, 472, 8, C.cream);
+}
+function render() {
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  for (const s of stars) { ctx.fillStyle = s.s > 1 ? '#8a86a0' : '#4a4660'; ctx.fillRect(s.x, s.y, s.s, s.s); }
+  ctx.save();
+  if (shakeT > 0) ctx.translate(rnd(-4, 4), rnd(-4, 4));
+  const inGame = ['intro', 'play', 'paused', 'clear', 'over'].includes(state);
+  if (inGame) G.draw(); else if (state === 'title') drawTitle(); else if (state === 'select') drawSelect();
+  drawFx();
+  ctx.restore();
+  if (inGame) drawHUD();
+
+  const P = G.P;
+  if (state === 'intro') {
+    panel(64, 370);
+    txt(`NIVEL ${pad2(level)} / ${MAXLV}`, W / 2, 92, 12, C.cream);
+    txt(NAMES[level - 1].toUpperCase(), W / 2, 126, 20, P.boss ? C.red : C.orange);
+    txt(`${TIER[P.tier]} - ${DIFF[P.tier]}`, W / 2, 158, 12, TC[P.tier]);
+    txt(NEWS[level] || 'La invasión se intensifica', W / 2, 196, 10, C.cream);
+    txt(`INVASORES: ${G.total}${P.boss ? ' + JEFE' : ''}   ESCUDOS: ${P.shields}`, W / 2, 222, 8, C.gray);
+    txt('FLECHAS / A-D: MOVER   ESPACIO: DISPARAR', W / 2, 252, 8, C.teal);
+    txt('POTENCIADORES (caen al destruir invasores):', W / 2, 282, 8, C.gray);
+    Object.entries(PUPS).forEach(([k, p], i) => {
+      const x = 110 + i * 125;
+      ctx.fillStyle = p.col; ctx.fillRect(x - 9, 300, 18, 14); txt(k, x + 1, 308, 8, '#000');
+      txt(p.name, x + 16, 308, 8, p.col, 'left');
+    });
+    drawPips(340);
+    if (blink()) txt('PULSA ENTER O ESPACIO', W / 2, 398, 12, C.yellow);
+  } else if (state === 'paused') {
+    panel(162, 156);
+    txt('PAUSA', W / 2, 198, 24, C.yellow);
+    txt('DESCANSA UN SEGUNDO, CASUSOL', W / 2, 234, 8, C.teal);
+    txt('P / ENTER: CONTINUAR', W / 2, 266, 10, C.cream);
+    txt('ESC: MENÚ PRINCIPAL', W / 2, 290, 10, C.cream);
+  } else if (state === 'clear') {
+    const last = level === MAXLV;
+    panel(112, 256);
+    txt(P.boss ? '¡JEFE DERROTADO!' : '¡NIVEL SUPERADO!', W / 2, 148, 20, C.green);
+    txt(P.boss ? '¡INCREÍBLE, COMANDANTE CASUSOL!' : '¡EXCELENTE TRABAJO, CASUSOL!', W / 2, 178, 10, C.teal);
+    txt(`BONO: +${bonus}`, W / 2, 210, 12, C.yellow);
+    txt(`PUNTOS: ${pad(score)}`, W / 2, 234, 12, C.cream);
+    if (!last) {
+      const t = Math.floor(level / 5);
+      txt(`SIGUIENTE: ${pad2(level + 1)} ${NAMES[level].toUpperCase()}`, W / 2, 268, 8, TC[t]);
+      if (level % 5 === 0) txt(`¡ASCIENDES A ${TIER[t]} CASUSOL!`, W / 2, 292, 9, TC[t]);
+    }
+    if (blink()) txt(last ? 'ENTER: GRAN FINAL' : 'ENTER: CONTINUAR', W / 2, 334, 12, C.orange);
+  } else if (state === 'over') {
+    panel(130, 220);
+    txt('FIN DEL JUEGO', W / 2, 172, 24, C.red);
+    txt('¡ÁNIMO CASUSOL, TÚ PUEDES!', W / 2, 204, 9, C.teal);
+    txt(`PUNTOS: ${pad(score)}`, W / 2, 234, 12, C.cream);
+    txt(`RÉCORD CASUSOL: ${pad(save.best)}`, W / 2, 258, 10, C.yellow);
+    if (blink()) txt('ENTER: REINTENTAR NIVEL', W / 2, 296, 10, C.orange);
+    txt('ESC: MENÚ', W / 2, 320, 10, C.cream);
+  } else if (state === 'victory') {
+    txt('¡LEYENDA', W / 2, 112, 32, C.yellow);
+    txt('CASUSOL!', W / 2, 158, 36, C.orange);
+    txt('¡LA GALAXIA ESTÁ A SALVO GRACIAS A TI!', W / 2, 208, 10, C.green);
+    txt('Superaste los 20 niveles, Papá.', W / 2, 236, 10, C.cream);
+    txt('Gracias por ser siempre nuestro héroe.', W / 2, 262, 10, C.pink);
+    txt(`PUNTUACIÓN FINAL: ${pad(score)}`, W / 2, 304, 12, C.teal);
+    txt(`RÉCORD CASUSOL: ${pad(save.best)}`, W / 2, 330, 10, C.yellow);
+    if (blink()) txt('ENTER: MENÚ PRINCIPAL', W / 2, 390, 12, C.cream);
+  }
+  if (muted) txt('SIN SONIDO', W - 8, H - 18, 8, C.gray, 'right');
+}
+
+/* ---------- Bucle principal ---------- */
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(.033, (t - last) / 1000); last = t;
+  update(dt); render(); pressed.clear();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
