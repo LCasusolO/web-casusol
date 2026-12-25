@@ -440,6 +440,7 @@ textarea {
 
 /* Buttons */
 .btn-primary,
+.btn-secondary,
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -453,7 +454,19 @@ textarea {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(23, 50, 77, 0.28);
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+.btn-secondary:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-1px);
 }
 
 .btn-primary {
@@ -477,6 +490,7 @@ textarea {
 }
 
 .btn-primary:active,
+.btn-secondary:active,
 .btn-gold:active {
   transform: translateY(0);
 }
@@ -1131,6 +1145,43 @@ h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.store-inline-link {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section-map {
+  background-color: var(--ivory);
+  border-top: 1px solid var(--line);
+}
+
+.map-frame {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background-color: var(--white);
+  aspect-ratio: 16 / 9;
+  min-height: 320px;
+  max-height: 520px;
+  width: 100%;
+}
+
+.map-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 /* Pedido Page (pedido.html) */
@@ -2425,6 +2476,11 @@ h3, h4 {
   .sim-iframe-seamless {
     height: calc(100dvh - var(--header-height));
     min-height: 680px;
+  }
+
+  .map-frame {
+    aspect-ratio: 4 / 3;
+    min-height: 300px;
   }
 }
 

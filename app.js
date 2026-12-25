@@ -60,7 +60,7 @@
       <dialog id="mobileNavDialog" class="drawer-dialog" closedby="any" aria-label="Menú de navegación">
         <div class="drawer-panel">
           <div class="drawer-top">
-            <img src="/assets/web/logo-wordmark-navy.png?v=5" alt="casusol" class="brand-logo" width="3216" height="784">
+            <img src="/assets/web/logo-wordmark-navy.webp?v=6" alt="casusol" class="brand-logo" width="800" height="195">
             <button type="button" class="icon-close" data-close-mobile aria-label="Cerrar menú">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -75,7 +75,7 @@
         <div class="pd-shell">
           <div class="pd-media-col">
             <div class="pd-image-stage">
-              <img id="pdImage" src="/assets/web/logo-wordmark-navy.png?v=5" alt="">
+              <img id="pdImage" src="/assets/web/logo-wordmark-navy.webp?v=6" alt="" width="800" height="195">
             </div>
             <div class="pd-views" id="pdViews" role="tablist" aria-label="Vistas de la prenda"></div>
           </div>
@@ -438,7 +438,7 @@
     pdQty.value = '1';
     pdCustom.value = '';
 
-    pdImage.src = product.views[0].src;
+    pdImage.src = resolveAsset(product.views[0].src);
     pdImage.alt = `${product.name}, ${product.views[0].label}`;
 
     if (product.views.length > 1) {
@@ -446,7 +446,7 @@
       pdViews.innerHTML = product.views
         .map(
           (view, idx) =>
-            `<button type="button" class="pd-view-btn" role="tab" aria-selected="${idx === 0}" data-view-src="${view.src}" data-view-label="${view.label}">${view.label}</button>`
+            `<button type="button" class="pd-view-btn" role="tab" aria-selected="${idx === 0}" data-view-src="${resolveAsset(view.src)}" data-view-label="${view.label}">${view.label}</button>`
         )
         .join('');
 
@@ -455,7 +455,7 @@
           pdViews.querySelectorAll('.pd-view-btn').forEach((b) => {
             b.setAttribute('aria-selected', String(b === btn));
           });
-          pdImage.src = btn.dataset.viewSrc;
+          pdImage.src = resolveAsset(btn.dataset.viewSrc);
           pdImage.alt = `${product.name}, ${btn.dataset.viewLabel}`;
         });
       });
@@ -580,15 +580,22 @@
       return;
     }
 
+    const ASPECT_DIMS = {
+      'portrait-tall': { w: 416, h: 828 },
+      square: { w: 1254, h: 1254 },
+      'portrait-suit': { w: 864, h: 1152 }
+    };
+
     targetGrid.innerHTML = items
       .map((item) => {
         const priceLabel = item.piecePrices
           ? `Desde ${formatPEN(Math.min(...Object.values(item.piecePrices)))}`
           : formatPEN(item.price);
+        const dims = ASPECT_DIMS[item.aspect] || { w: 800, h: 800 };
         return `
       <button type="button" class="product-card" data-product-id="${item.id}">
         <span class="product-visual aspect-${item.aspect}">
-          <img src="${item.views[0].src}" alt="${item.name}" loading="lazy">
+          <img src="${resolveAsset(item.views[0].src)}" alt="${item.name}" width="${dims.w}" height="${dims.h}" loading="lazy">
         </span>
         <span class="product-info">
           <span class="product-title">${item.name}</span>
@@ -651,10 +658,10 @@
 
     if (schoolsDirectory) {
       schoolsDirectory.innerHTML = catalog.SCHOOLS.map(
-        (school) => `
+        (school, idx) => `
         <button type="button" class="school-card reveal-on-scroll" data-school-jump="${school.id}">
           <span class="school-thumb">
-            <img src="${school.thumb}" alt="Uniforme de ${school.name}" loading="lazy">
+            <img src="${resolveAsset(school.thumb)}" alt="Uniforme escolar de ${school.name}" width="416" height="828"${idx >= 3 ? ' loading="lazy"' : ''}>
           </span>
           <span class="school-meta">
             <span class="school-name">${school.name}</span>

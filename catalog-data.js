@@ -7,8 +7,8 @@
     yapeNumber: '977 837 393',
     plinNumber: '977 837 393',
     whatsappNumber: '51977837393',
-    yapeQrSrc: 'assets/web/qr-yape.png',
-    plinQrSrc: 'assets/web/qr-plin.png'
+    yapeQrSrc: '/assets/web/qr-yape.png',
+    plinQrSrc: '/assets/web/qr-plin.png'
   };
 
   function formatPEN(amount) {
@@ -25,7 +25,7 @@
       level: 'Primaria y secundaria',
       unisex: false,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/01_Maria_Reiche/01_Maria_Reiche_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/01_Maria_Reiche/01_Maria_Reiche_Mujeres_Diario_Frente.webp'
     },
     {
       id: '02_Padre_Iluminato',
@@ -35,7 +35,7 @@
       level: 'Inicial, primaria y secundaria',
       unisex: false,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/02_Padre_Iluminato/02_Padre_Iluminato_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/02_Padre_Iluminato/02_Padre_Iluminato_Mujeres_Diario_Frente.webp'
     },
     {
       id: '03_Julio_Cesar_Escobar',
@@ -45,7 +45,7 @@
       level: 'Primaria y secundaria',
       unisex: false,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/03_Julio_Cesar_Escobar/03_Julio_Cesar_Escobar_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/03_Julio_Cesar_Escobar/03_Julio_Cesar_Escobar_Mujeres_Diario_Frente.webp'
     },
     {
       id: '04_Andres_Avelino_Caceres',
@@ -55,7 +55,7 @@
       level: 'Primaria y secundaria',
       unisex: true,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/04_Andres_Avelino_Caceres/04_Andres_Avelino_Caceres_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/04_Andres_Avelino_Caceres/04_Andres_Avelino_Caceres_Mujeres_Diario_Frente.webp'
     },
     {
       id: '05_Javier_Heraud',
@@ -65,7 +65,7 @@
       level: 'Primaria y secundaria',
       unisex: false,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/05_Javier_Heraud/05_Javier_Heraud_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/05_Javier_Heraud/05_Javier_Heraud_Mujeres_Diario_Frente.webp'
     },
     {
       id: '06_RSM_College',
@@ -75,7 +75,7 @@
       level: 'Primaria y secundaria',
       unisex: true,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/06_RSM_College/06_RSM_College_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/06_RSM_College/06_RSM_College_Mujeres_Diario_Frente.webp'
     },
     {
       id: '07_El_Carmen',
@@ -85,7 +85,7 @@
       level: 'Inicial',
       unisex: true,
       sizes: ['2', '4', '6', '8', '10'],
-      thumb: 'assets/catalogo/uniformes/07_El_Carmen/07_El_Carmen_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/07_El_Carmen/07_El_Carmen_Mujeres_Diario_Frente.webp'
     },
     {
       id: '08_Saco_Oliveros',
@@ -95,7 +95,7 @@
       level: 'Primaria y secundaria',
       unisex: false,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/08_Saco_Oliveros/08_Saco_Oliveros_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/08_Saco_Oliveros/08_Saco_Oliveros_Mujeres_Diario_Frente.webp'
     },
     {
       id: '09_Leonard_Euler',
@@ -105,7 +105,7 @@
       level: 'Primaria y secundaria',
       unisex: true,
       sizes: ['4', '6', '8', '10', '12', '14', '16', 'S', 'M', 'L'],
-      thumb: 'assets/catalogo/uniformes/09_Leonard_Euler/09_Leonard_Euler_Mujeres_Diario_Frente.png'
+      thumb: '/assets/catalogo/uniformes/09_Leonard_Euler/09_Leonard_Euler_Mujeres_Diario_Frente.webp'
     }
   ];
 
@@ -113,7 +113,7 @@
   const PIECE_OPTIONS = ['Conjunto completo', 'Solo prenda superior', 'Solo prenda inferior'];
 
   SCHOOLS.forEach((school) => {
-    const base = `assets/catalogo/uniformes/${school.id}/${school.id}`;
+    const base = `/assets/catalogo/uniformes/${school.id}/${school.id}`;
     const isInicial = school.id === '07_El_Carmen';
     const variants = school.unisex
       ? [{ code: 'Unisex', filePrefix: 'Mujeres' }]
@@ -160,8 +160,8 @@
           pieceOptions: PIECE_OPTIONS,
           customizationNote: 'Precios referenciales. Disponible con bordado de insignia escolar y ajuste de basta en tienda.',
           views: [
-            { label: 'Frente', src: `${base}_${variant.filePrefix}_${use.key}_Frente.png` },
-            { label: 'Espalda', src: `${base}_${variant.filePrefix}_${use.key}_Espalda.png` }
+            { label: 'Frente', src: `${base}_${variant.filePrefix}_${use.key}_Frente.webp` },
+            { label: 'Espalda', src: `${base}_${variant.filePrefix}_${use.key}_Espalda.webp` }
           ]
         });
       });
@@ -169,8 +169,8 @@
   });
 
   const JACKET_INTERIOR_VIEWS = [
-    { label: 'Interior con firmas', src: 'assets/catalogo/casacas/12-interior-firmas.png' },
-    { label: 'Bolsillo interior', src: 'assets/catalogo/casacas/13-bolsillo-firmas.png' }
+    { label: 'Interior con firmas', src: '/assets/catalogo/casacas/12-interior-firmas.webp' },
+    { label: 'Bolsillo interior', src: '/assets/catalogo/casacas/13-bolsillo-firmas.webp' }
   ];
 
   const CASACAS = [
@@ -196,8 +196,8 @@
     pieceOptions: null,
     customizationNote: 'Precio referencial por unidad. Incluye opción de bordado de iniciales, año en espalda y forro interior con firmas del aula.',
     views: [
-      { label: 'Frente', src: `assets/catalogo/casacas/${item.num}-frente.png` },
-      { label: 'Espalda', src: `assets/catalogo/casacas/${item.num}-espalda.png` },
+      { label: 'Frente', src: `/assets/catalogo/casacas/${item.num}-frente.webp` },
+      { label: 'Espalda', src: `/assets/catalogo/casacas/${item.num}-espalda.webp` },
       ...JACKET_INTERIOR_VIEWS
     ]
   }));
@@ -235,8 +235,8 @@
     pieceOptions: null,
     customizationNote: item.note,
     views: [
-      { label: 'Frente', src: `assets/catalogo/poleras/${item.num}-frente.png` },
-      { label: 'Espalda', src: `assets/catalogo/poleras/${item.num}-espalda.png` }
+      { label: 'Frente', src: `/assets/catalogo/poleras/${item.num}-frente.webp` },
+      { label: 'Espalda', src: `/assets/catalogo/poleras/${item.num}-espalda.webp` }
     ]
   }));
 
@@ -245,7 +245,7 @@
       id: 'terno-01',
       name: 'Terno Azul Marino Clásico',
       subtitle: 'Modelo referencial · Alquiler completo',
-      src: 'assets/catalogo/ternos/terno-azul-marino.jpg',
+      src: '/assets/catalogo/ternos/terno-azul-marino.webp',
       fullPrice: 130,
       basePrice: 105
     },
@@ -253,7 +253,7 @@
       id: 'terno-02',
       name: 'Terno Negro Ceremonia Slim',
       subtitle: 'Modelo referencial · Alquiler completo',
-      src: 'assets/catalogo/ternos/terno-negro-ceremonia.jpg',
+      src: '/assets/catalogo/ternos/terno-negro-ceremonia.webp',
       fullPrice: 130,
       basePrice: 105
     },
@@ -261,7 +261,7 @@
       id: 'terno-03',
       name: 'Terno Gris Grafito Graduación',
       subtitle: 'Modelo referencial · Alquiler completo',
-      src: 'assets/catalogo/ternos/terno-gris-grafito.jpg',
+      src: '/assets/catalogo/ternos/terno-gris-grafito.webp',
       fullPrice: 130,
       basePrice: 105
     },
@@ -269,7 +269,7 @@
       id: 'terno-04',
       name: 'Smoking Azul Noche Etiqueta',
       subtitle: 'Modelo referencial · Alquiler completo',
-      src: 'assets/catalogo/ternos/terno-smoking-etiqueta.jpg',
+      src: '/assets/catalogo/ternos/terno-smoking-etiqueta.webp',
       fullPrice: 160,
       basePrice: 135
     }
