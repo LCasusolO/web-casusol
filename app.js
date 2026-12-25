@@ -60,7 +60,7 @@
       <dialog id="mobileNavDialog" class="drawer-dialog" closedby="any" aria-label="Menú de navegación">
         <div class="drawer-panel">
           <div class="drawer-top">
-            <img src="/assets/web/logo-wordmark-navy.png?v=4" alt="casusol" class="brand-logo" width="3217" height="783">
+            <img src="/assets/web/logo-wordmark-navy.png?v=5" alt="casusol" class="brand-logo" width="3216" height="784">
             <button type="button" class="icon-close" data-close-mobile aria-label="Cerrar menú">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -75,7 +75,7 @@
         <div class="pd-shell">
           <div class="pd-media-col">
             <div class="pd-image-stage">
-              <img id="pdImage" src="/assets/web/logo-wordmark-navy.png?v=4" alt="">
+              <img id="pdImage" src="/assets/web/logo-wordmark-navy.png?v=5" alt="">
             </div>
             <div class="pd-views" id="pdViews" role="tablist" aria-label="Vistas de la prenda"></div>
           </div>
