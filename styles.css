@@ -2349,33 +2349,51 @@ h3, h4 {
     width: min(1240px, calc(100% - 32px));
   }
 
+  .page-home .site-header {
+    background-color: rgba(247, 244, 236, 0.97);
+    border-bottom-color: var(--line);
+  }
+
   .brand-logo {
     height: 30px;
   }
 
   .hero-brand-logo {
-    width: min(310px, 80vw);
+    width: min(300px, 78vw);
   }
 
   .hero {
-    align-items: flex-end;
-    padding-block: calc(var(--header-height) + 28px) 46px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: auto;
+    padding-block: var(--header-height) 44px;
   }
 
   .hero-media {
-    height: 60dvh;
-    bottom: auto;
-    object-position: 79% 10%;
+    position: static;
+    width: 100%;
+    height: clamp(260px, 42dvh, 380px);
+    object-fit: cover;
+    object-position: 78% 12%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
   }
 
   .hero-veil {
-    background: linear-gradient(
-      180deg,
-      rgba(247, 244, 236, 0.24) 0%,
-      rgba(247, 244, 236, 0.42) 38%,
-      rgba(247, 244, 236, 0.96) 62%,
-      var(--ivory) 74%
-    );
+    display: none;
+  }
+
+  .hero-content {
+    padding-top: 12px;
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+  }
+
+  .hero-action {
+    margin-top: 22px;
   }
 
   .home-lines-grid,
