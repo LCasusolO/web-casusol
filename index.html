@@ -23,8 +23,12 @@
   <meta name="twitter:title" content="Confecciones Casusol · Uniformes Escolares, Casacas y Ternos en SJM">
   <meta name="twitter:description" content="Uniformes escolares de 9 colegios en SJM, casacas y poleras de promoción personalizables y alquiler de ternos.">
   <meta name="twitter:image" content="https://casusol.pe/assets/web/og-casusol.jpg">
-  <link rel="icon" type="image/png" href="/assets/web/isotipo-sol.png?v=5">
-  <link rel="apple-touch-icon" href="/assets/web/isotipo-sol.png?v=5">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,7 +44,12 @@
           "alternateName": "Casusol",
           "slogan": "Creciendo contigo",
           "url": "https://casusol.pe/",
-          "logo": "https://casusol.pe/assets/web/isotipo-sol.png",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://casusol.pe/favicon-512x512.png",
+            "width": 512,
+            "height": 512
+          },
           "image": [
             "https://casusol.pe/assets/web/og-casusol.jpg",
             "https://casusol.pe/assets/mejoradas/fachada-franja-marfil.webp"
@@ -87,6 +96,7 @@
           "@id": "https://casusol.pe/#website",
           "url": "https://casusol.pe/",
           "name": "Confecciones Casusol",
+          "alternateName": ["Casusol", "casusol.pe"],
           "inLanguage": "es-PE",
           "publisher": { "@id": "https://casusol.pe/#negocio" }
         }
